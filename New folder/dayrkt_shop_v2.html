@@ -1,0 +1,308 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#0d0d0d;color:#fff;overflow-x:hidden;}
+
+.lang-bar{background:#1a1a1a;display:flex;justify-content:center;gap:8px;padding:10px 16px;border-bottom:1px solid #2a2a2a;}
+.lang-btn{padding:6px 16px;border-radius:20px;border:1.5px solid #ff8c00;background:transparent;color:#ff8c00;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lang-btn.active,.lang-btn:hover{background:#ff8c00;color:#000;}
+
+nav{background:#111;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:2px solid #ff8c00;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo img{width:50px;height:50px;border-radius:50%;border:2px solid #ff8c00;object-fit:cover;}
+.nav-brand{font-size:17px;font-weight:800;letter-spacing:2px;color:#fff;}
+.nav-brand span{color:#ff8c00;}
+.nav-links{display:flex;gap:12px;}
+.nav-links a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#1e1e1e;border:1px solid #ff8c00;color:#ff8c00;text-decoration:none;transition:all .2s;}
+.nav-links a:hover{background:#ff8c00;color:#000;}
+
+.hero{background:#111;padding:50px 20px 36px;text-align:center;border-bottom:1px solid #222;}
+.hero-tag{display:inline-block;background:#ff8c00;color:#000;font-size:12px;font-weight:800;padding:4px 16px;border-radius:20px;letter-spacing:2px;margin-bottom:14px;}
+.hero h1{font-size:44px;font-weight:900;letter-spacing:4px;line-height:1;}
+.hero h1 span{color:#ff8c00;}
+.hero-sub{color:#888;font-size:15px;margin:10px 0 24px;}
+.offer-strip{background:#ff8c00;color:#000;display:inline-flex;align-items:center;gap:10px;padding:10px 28px;border-radius:30px;font-weight:800;font-size:16px;}
+.offer-strip .old{font-size:13px;text-decoration:line-through;opacity:.6;}
+
+.section-head{text-align:center;padding:32px 20px 16px;font-size:14px;letter-spacing:3px;color:#ff8c00;text-transform:uppercase;}
+
+.products{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;padding:0 20px 20px;}
+.card{background:#161616;border-radius:20px;overflow:hidden;width:260px;border:1px solid #2a2a2a;transition:transform .2s,border-color .2s;cursor:pointer;}
+.card:hover{transform:translateY(-6px);border-color:#ff8c00;}
+.card-img-wrap{position:relative;overflow:hidden;height:210px;}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.card:hover .card-img-wrap img{transform:scale(1.05);}
+.card-badge{position:absolute;top:12px;left:12px;background:#ff8c00;color:#000;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;}
+.card-body{padding:16px;}
+.card-name{font-size:16px;font-weight:700;margin-bottom:4px;}
+.card-color{font-size:12px;color:#888;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.color-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #555;display:inline-block;}
+.price-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.price-new{font-size:24px;font-weight:800;color:#ff8c00;}
+.price-old{font-size:14px;color:#555;text-decoration:line-through;}
+.btn-order{display:block;width:100%;background:#ff8c00;color:#000;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;letter-spacing:1px;transition:background .2s;}
+.btn-order:hover{background:#e07a00;}
+
+.reviews{padding:10px 20px 30px;}
+.reviews-title{text-align:center;font-size:14px;letter-spacing:3px;color:#ff8c00;margin-bottom:16px;}
+.reviews-grid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.review-card{background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:16px;width:200px;}
+.review-stars{color:#ff8c00;font-size:14px;margin-bottom:8px;}
+.review-text{font-size:13px;color:#ccc;line-height:1.5;margin-bottom:10px;}
+.review-author{display:flex;align-items:center;gap:8px;}
+.avatar{width:30px;height:30px;border-radius:50%;background:#ff8c00;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#000;}
+.review-name{font-size:12px;font-weight:700;color:#fff;}
+.review-loc{font-size:11px;color:#666;}
+
+.order-section{background:#161616;margin:10px 20px 30px;border-radius:20px;border:1px solid #2a2a2a;padding:28px 22px;max-width:620px;margin-left:auto;margin-right:auto;}
+.order-title{font-size:18px;font-weight:800;margin-bottom:6px;}
+.order-title span{color:#ff8c00;}
+.order-sub{font-size:13px;color:#888;margin-bottom:20px;}
+
+.step-label{font-size:12px;font-weight:700;color:#ff8c00;letter-spacing:1px;margin-bottom:8px;}
+.color-opts{display:flex;gap:10px;margin-bottom:20px;}
+.color-opt{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid #333;border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;color:#ccc;transition:all .2s;}
+.color-opt:hover,.color-opt.sel{border-color:#ff8c00;color:#fff;background:#1e1e1e;}
+.color-opt .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #555;}
+
+.size-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.sz{width:46px;height:38px;border:1.5px solid #333;border-radius:8px;background:transparent;color:#ccc;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.sz:hover,.sz.sel{background:#ff8c00;color:#000;border-color:#ff8c00;}
+
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;width:100%;text-decoration:none;transition:background .2s;margin-bottom:10px;}
+.btn-wa:hover{background:#1ebe5d;}
+.btn-ig{display:flex;align-items:center;justify-content:center;gap:10px;background:#1a1a1a;color:#fff;border:1.5px solid #833ab4;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;width:100%;text-decoration:none;transition:all .2s;}
+.btn-ig:hover{background:#833ab4;}
+
+footer{background:#0a0a0a;border-top:2px solid #ff8c00;padding:24px 20px;text-align:center;}
+.footer-logo{font-size:20px;font-weight:900;letter-spacing:3px;margin-bottom:6px;}
+.footer-logo span{color:#ff8c00;}
+.footer-sub{font-size:12px;color:#555;margin-bottom:14px;}
+.footer-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.footer-row a{color:#888;text-decoration:none;font-size:13px;transition:color .2s;}
+.footer-row a:hover{color:#ff8c00;}
+</style>
+
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
+  <button class="lang-btn" onclick="setLang('fr')">Français</button>
+  <button class="lang-btn" onclick="setLang('en')">English</button>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <img src="/mnt/user-data/uploads/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+    <div class="nav-brand">DAYRKT <span>SHOES</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="https://wa.me/212720989052" title="WhatsApp">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.524 5.845L0 24l6.352-1.499A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.001-1.372l-.36-.213-3.72.878.937-3.624-.234-.372A9.783 9.783 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/dayrkt__shop/" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag" id="hero-tag">DAYRKT SHOES</div>
+  <h1 id="hero-h1">AIR <span>FORCE</span> 1</h1>
+  <p class="hero-sub" id="hero-sub">الستايل ديال الأصالة — توصل لباب الدار</p>
+  <div class="offer-strip">
+    <span id="offer-text">عرض خاص: ناقص 20 درهم</span>
+    <span class="old">270 DH</span>
+    <strong>250 DH</strong>
+  </div>
+</div>
+
+<div class="section-head" id="prod-head">موديلاتنا</div>
+<div class="products">
+  <div class="card" onclick="openOrder('Blanc')">
+    <div class="card-img-wrap">
+      <img src="af1_blanc.jpg" alt="AF1 Blanc">
+      <div class="card-badge" id="badge-sale">-20 DH</div>
+    </div>
+    <div class="card-body">
+      <div class="card-name">Air Force 1 Low</div>
+      <div class="card-color"><span class="color-dot" style="background:#fff;"></span> <span id="lbl-blanc">أبيض</span></div>
+      <div class="price-row"><span class="price-new">250 DH</span><span class="price-old">270 DH</span></div>
+      <button class="btn-order" id="btn-order1">اطلب دابا</button>
+    </div>
+  </div>
+  <div class="card" onclick="openOrder('Noir')">
+    <div class="card-img-wrap">
+      <img src="af1_noir.jpg" alt="AF1 Noir">
+      <div class="card-badge" id="badge-sale2">-20 DH</div>
+    </div>
+    <div class="card-body">
+      <div class="card-name">Air Force 1 Low</div>
+      <div class="card-color"><span class="color-dot" style="background:#222;"></span> <span id="lbl-noir">كحل</span></div>
+      <div class="price-row"><span class="price-new">250 DH</span><span class="price-old">270 DH</span></div>
+      <button class="btn-order" id="btn-order2">اطلب دابا</button>
+    </div>
+  </div>
+</div>
+
+<div class="reviews">
+  <div class="reviews-title" id="rev-title">آراء الزباين</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text" id="rev1-text">واللهي مزيانة بزاف، جات فسريع وصافي كما فالصورة</div>
+      <div class="review-author"><div class="avatar">يا</div><div><div class="review-name">ياسمين أيت</div><div class="review-loc">مراكش</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text" id="rev2-text">خدمة ممتازة، والسعر مناسب. غادي نعاود الطلب</div>
+      <div class="review-author"><div class="avatar">كا</div><div><div class="review-name">كريم الأمراني</div><div class="review-loc">الدار البيضاء</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text" id="rev3-text">جاوبوني بسرعة وفسروا ليا كل حاجة. شكراً داركت</div>
+      <div class="review-author"><div class="avatar">نو</div><div><div class="review-name">نور الهدى</div><div class="review-loc">فاس</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="order-section" id="order-section">
+  <div class="order-title" id="order-title"><span>اختار</span> طلبيتك</div>
+  <div class="order-sub" id="order-sub">اختار الكولور والكبور، وكنبعثوك على واتساب</div>
+
+  <div class="step-label" id="step-color-lbl">اللون</div>
+  <div class="color-opts">
+    <div class="color-opt sel" id="opt-blanc" onclick="selCol('Blanc')">
+      <div class="dot" style="background:#fff;border-color:#aaa;width:16px;height:16px;border-radius:50%;"></div>
+      <span id="col-blanc-lbl">أبيض</span>
+    </div>
+    <div class="color-opt" id="opt-noir" onclick="selCol('Noir')">
+      <div class="dot" style="background:#111;border-color:#555;width:16px;height:16px;border-radius:50%;"></div>
+      <span id="col-noir-lbl">كحل</span>
+    </div>
+  </div>
+
+  <div class="step-label" id="step-size-lbl">الكبور</div>
+  <div class="size-grid" id="size-grid"></div>
+
+  <a class="btn-wa" id="wa-link" href="#" onclick="doWA(event)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.524 5.845L0 24l6.352-1.499A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.001-1.372l-.36-.213-3.72.878.937-3.624-.234-.372A9.783 9.783 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z"/></svg>
+    <span id="wa-btn-text">اتصل بواتساب</span>
+  </a>
+  <a class="btn-ig" href="https://www.instagram.com/dayrkt__shop/">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    <span id="ig-btn-text">شوف الإنستغرام</span>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-logo">DAYRKT <span>SHOES</span></div>
+  <div class="footer-sub" id="footer-sub">Nike Air Force 1 — 250 DH | التوصيل لجميع مدن المغرب</div>
+  <div class="footer-row">
+    <a href="https://wa.me/212720989052" id="ft-wa">واتساب: 0720989052</a>
+    <a href="https://www.instagram.com/dayrkt__shop/" id="ft-ig">@dayrkt__shop</a>
+  </div>
+</footer>
+
+<script>
+const sizes=[36,37,38,39,40,41,42,43,44,45];
+let selColor='Blanc', selSize=null;
+
+const grid=document.getElementById('size-grid');
+sizes.forEach(s=>{
+  const b=document.createElement('button');
+  b.className='sz'; b.textContent=s;
+  b.onclick=()=>{document.querySelectorAll('.sz').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selSize=s;};
+  grid.appendChild(b);
+});
+
+function openOrder(c){
+  selColor=c;
+  document.getElementById('opt-blanc').classList.toggle('sel',c==='Blanc');
+  document.getElementById('opt-noir').classList.toggle('sel',c==='Noir');
+  document.getElementById('order-section').scrollIntoView({behavior:'smooth'});
+}
+function selCol(c){
+  selColor=c;
+  document.getElementById('opt-blanc').classList.toggle('sel',c==='Blanc');
+  document.getElementById('opt-noir').classList.toggle('sel',c==='Noir');
+}
+function doWA(e){
+  e.preventDefault();
+  if(!selSize){alert(langs[currentLang].alert);return;}
+  const colorLabel=currentLang==='ar'?(selColor==='Blanc'?'أبيض':'كحل'):selColor;
+  const msgs={ar:`السلام، بغيت نطلب Nike Air Force 1 ${colorLabel}، كبور ${selSize} — 250 درهم (مع التخفيض)`,fr:`Salam, je voudrais commander Nike Air Force 1 ${colorLabel}, pointure ${selSize} — 250 DH (offre -20 DH)`,en:`Hi, I'd like to order Nike Air Force 1 ${colorLabel}, size ${selSize} — 250 DH (special offer -20 DH)`};
+  window.open('https://wa.me/212720989052?text='+encodeURIComponent(msgs[currentLang]),'_blank');
+}
+
+let currentLang='ar';
+const langs={
+  ar:{
+    tag:'داركت شوز',heroSub:'الستايل ديال الأصالة — توصل لباب الدار',offer:'عرض خاص: ناقص 20 درهم',
+    prodHead:'موديلاتنا',lblBlanc:'أبيض',lblNoir:'كحل',
+    btnOrder:'اطلب دابا',revTitle:'آراء الزباين',
+    rev1:'واللهي مزيانة بزاف، جات فسريع وصافي كما فالصورة',
+    rev2:'خدمة ممتازة، والسعر مناسب. غادي نعاود الطلب',
+    rev3:'جاوبوني بسرعة وفسروا ليا كل حاجة. شكراً داركت',
+    orderTitle:'اختار طلبيتك',orderSub:'اختار الكولور والكبور، وكنبعثوك على واتساب',
+    stepColor:'اللون',stepSize:'الكبور',colBlanc:'أبيض',colNoir:'كحل',
+    waBtn:'اطلب عبر واتساب',igBtn:'شوف الإنستغرام',
+    footerSub:'Nike Air Force 1 — 250 DH | التوصيل لجميع مدن المغرب',
+    ftWa:'واتساب: 0720989052',ftIg:'@dayrkt__shop',alert:'اختار الكبور ديالك'
+  },
+  fr:{
+    tag:'DAYRKT SHOES',heroSub:'Style iconique — Livraison à domicile',offer:'Offre spéciale: -20 DH',
+    prodHead:'Nos modèles',lblBlanc:'Blanc',lblNoir:'Noir',
+    btnOrder:'Commander',revTitle:'Avis clients',
+    rev1:'Vraiment top, livraison rapide et conforme à la photo',
+    rev2:'Service excellent, prix correct. Je vais recommander',
+    rev3:'Réponse rapide et très pro. Merci Dayrkt',
+    orderTitle:'Passer commande',orderSub:'Choisissez couleur et pointure, on vous répond sur WhatsApp',
+    stepColor:'Couleur',stepSize:'Pointure',colBlanc:'Blanc',colNoir:'Noir',
+    waBtn:'Commander via WhatsApp',igBtn:'Voir Instagram',
+    footerSub:'Nike Air Force 1 — 250 DH | Livraison partout au Maroc',
+    ftWa:'WhatsApp: 0720989052',ftIg:'@dayrkt__shop',alert:'Veuillez choisir votre pointure'
+  },
+  en:{
+    tag:'DAYRKT SHOES',heroSub:'Iconic style — Delivered to your door',offer:'Special offer: -20 DH',
+    prodHead:'Our models',lblBlanc:'White',lblNoir:'Black',
+    btnOrder:'Order now',revTitle:'Customer reviews',
+    rev1:'Absolutely love them, fast delivery and exactly as pictured',
+    rev2:'Great service, fair price. Will order again',
+    rev3:'Quick response and very helpful. Thanks Dayrkt',
+    orderTitle:'Place your order',orderSub:'Pick your color and size, we\'ll reach you on WhatsApp',
+    stepColor:'Color',stepSize:'Size',colBlanc:'White',colNoir:'Black',
+    waBtn:'Order via WhatsApp',igBtn:'View Instagram',
+    footerSub:'Nike Air Force 1 — 250 DH | Delivery across Morocco',
+    ftWa:'WhatsApp: 0720989052',ftIg:'@dayrkt__shop',alert:'Please select your size'
+  }
+};
+
+function setLang(l){
+  currentLang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+  const d=langs[l];
+  document.getElementById('hero-tag').textContent=d.tag;
+  document.getElementById('hero-sub').textContent=d.heroSub;
+  document.getElementById('offer-text').textContent=d.offer;
+  document.getElementById('prod-head').textContent=d.prodHead;
+  document.getElementById('lbl-blanc').textContent=d.lblBlanc;
+  document.getElementById('lbl-noir').textContent=d.lblNoir;
+  document.getElementById('btn-order1').textContent=d.btnOrder;
+  document.getElementById('btn-order2').textContent=d.btnOrder;
+  document.getElementById('rev-title').textContent=d.revTitle;
+  document.getElementById('rev1-text').textContent=d.rev1;
+  document.getElementById('rev2-text').textContent=d.rev2;
+  document.getElementById('rev3-text').textContent=d.rev3;
+  document.getElementById('order-title').innerHTML='<span>'+d.orderTitle.split(' ')[0]+'</span> '+d.orderTitle.split(' ').slice(1).join(' ');
+  document.getElementById('order-sub').textContent=d.orderSub;
+  document.getElementById('step-color-lbl').textContent=d.stepColor;
+  document.getElementById('step-size-lbl').textContent=d.stepSize;
+  document.getElementById('col-blanc-lbl').textContent=d.colBlanc;
+  document.getElementById('col-noir-lbl').textContent=d.colNoir;
+  document.getElementById('wa-btn-text').textContent=d.waBtn;
+  document.getElementById('ig-btn-text').textContent=d.igBtn;
+  document.getElementById('footer-sub').textContent=d.footerSub;
+  document.getElementById('ft-wa').textContent=d.ftWa;
+  document.getElementById('ft-ig').textContent=d.ftIg;
+}
+</script>
